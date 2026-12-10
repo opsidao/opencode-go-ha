@@ -1,0 +1,61 @@
+# OpenCode Go usage — example dashboard card set.
+# Paste into a dashboard (Raw configuration editor) or a new view.
+type: vertical-stack
+cards:
+  - type: gauge
+    entity: sensor.opencode_go_5_hour_usage
+    name: 5-hour window
+    unit: "%"
+    min: 0
+    max: 100
+    needle: true
+    severity:
+      green: 0
+      yellow: 70
+      red: 90
+
+  - type: gauge
+    entity: sensor.opencode_go_weekly_usage
+    name: Weekly
+    unit: "%"
+    min: 0
+    max: 100
+    needle: true
+    severity:
+      green: 0
+      yellow: 70
+      red: 90
+
+  - type: gauge
+    entity: sensor.opencode_go_monthly_usage
+    name: Monthly
+    unit: "%"
+    min: 0
+    max: 100
+    needle: true
+    severity:
+      green: 0
+      yellow: 70
+      red: 90
+
+  - type: entities
+    title: Reset times
+    show_header_toggle: false
+    entities:
+      - entity: sensor.opencode_go_5_hour_usage
+        secondary_info: last-changed
+      - sensor.opencode_go_5_hour_reset
+      - sensor.opencode_go_weekly_reset
+      - sensor.opencode_go_monthly_reset
+      - binary_sensor.opencode_go_rate_limited
+
+  - type: history-graph
+    title: Usage over the last 7 days
+    hours_to_show: 168
+    entities:
+      - entity: sensor.opencode_go_5_hour_usage
+        name: 5-hour
+      - entity: sensor.opencode_go_weekly_usage
+        name: Weekly
+      - entity: sensor.opencode_go_monthly_usage
+        name: Monthly

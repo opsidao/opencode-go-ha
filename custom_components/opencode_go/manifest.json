@@ -1,0 +1,12 @@
+{
+  "domain": "opencode_go",
+  "name": "OpenCode Go",
+  "codeowners": ["@opsidao"],
+  "config_flow": true,
+  "documentation": "https://github.com/opsidao/opencode-go-ha",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/opsidao/opencode-go-ha/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

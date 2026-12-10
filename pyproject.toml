@@ -1,0 +1,47 @@
+[project]
+name = "opencode-go-ha"
+version = "0.1.0"
+description = "Home Assistant integration exposing OpenCode Go usage limits"
+readme = "README.md"
+requires-python = ">=3.13"
+license = { text = "MIT" }
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/opsidao/opencode-go-ha"
+Issues = "https://github.com/opsidao/opencode-go-ha/issues"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = [
+  "ignore::DeprecationWarning",
+  "ignore::PendingDeprecationWarning",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = [
+  "E",
+  "F",
+  "W",
+  "I",
+  "N",
+  "D",
+  "UP",
+  "B",
+  "ASYNC",
+  "RUF",
+]
+ignore = [
+  "D203",
+  "D213",
+  "D401",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D", "N806"]

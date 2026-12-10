@@ -1,0 +1,72 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "OpenCode Go",
+        "description": "Paste a personal API key from [{url}]({url}). Service account keys work too, as long as the workspace has an active Go or Go Plus subscription.",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "Sent only to opencode.ai as a Bearer token, stored in your Home Assistant config."
+        }
+      },
+      "reauth_confirm": {
+        "title": "[%key:common::config_flow::title::reauth%]",
+        "description": "The stored OpenCode Go API key is no longer accepted. Enter a new one.",
+        "data": {
+          "api_key": "API key"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The API key was rejected (HTTP 401).",
+      "no_subscription": "This key is not covered by an active OpenCode Go subscription (HTTP 403).",
+      "cannot_connect": "Could not read usage from opencode.ai."
+    },
+    "abort": {
+      "already_configured": "This API key is already configured.",
+      "reauth_successful": "The API key was updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "OpenCode Go options",
+        "data": {
+          "scan_interval": "Poll interval (minutes)"
+        },
+        "data_description": {
+          "scan_interval": "How often to read the usage meters. The endpoint is cheap; one minute is fine, five is plenty."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "rolling": {
+        "name": "5-hour usage"
+      },
+      "weekly": {
+        "name": "Weekly usage"
+      },
+      "monthly": {
+        "name": "Monthly usage"
+      },
+      "rolling_reset": {
+        "name": "5-hour reset"
+      },
+      "weekly_reset": {
+        "name": "Weekly reset"
+      },
+      "monthly_reset": {
+        "name": "Monthly reset"
+      }
+    },
+    "binary_sensor": {
+      "rate_limited": {
+        "name": "Rate limited"
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "OpenCode Go",
+        "description": "Pega una clave de API personal de [{url}]({url}). Las claves de cuenta de servicio también valen, siempre que el espacio de trabajo tenga una suscripción Go o Go Plus activa.",
+        "data": {
+          "api_key": "Clave de API"
+        },
+        "data_description": {
+          "api_key": "Solo se envía a opencode.ai como token Bearer y se guarda en la configuración de Home Assistant."
+        }
+      },
+      "reauth_confirm": {
+        "title": "[%key:common::config_flow::title::reauth%]",
+        "description": "La clave de API de OpenCode Go guardada ya no se acepta. Introduce una nueva.",
+        "data": {
+          "api_key": "Clave de API"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "La clave de API fue rechazada (HTTP 401).",
+      "no_subscription": "Esta clave no está cubierta por una suscripción activa de OpenCode Go (HTTP 403).",
+      "cannot_connect": "No se pudo leer el consumo desde opencode.ai."
+    },
+    "abort": {
+      "already_configured": "Esta clave de API ya está configurada.",
+      "reauth_successful": "La clave de API se ha actualizado."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opciones de OpenCode Go",
+        "data": {
+          "scan_interval": "Intervalo de consulta (minutos)"
+        },
+        "data_description": {
+          "scan_interval": "Cada cuánto se leen los medidores de consumo. El endpoint es barato: un minuto va bien, cinco es suficiente."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "rolling": {
+        "name": "Consumo 5 horas"
+      },
+      "weekly": {
+        "name": "Consumo semanal"
+      },
+      "monthly": {
+        "name": "Consumo mensual"
+      },
+      "rolling_reset": {
+        "name": "Reinicio 5 horas"
+      },
+      "weekly_reset": {
+        "name": "Reinicio semanal"
+      },
+      "monthly_reset": {
+        "name": "Reinicio mensual"
+      }
+    },
+    "binary_sensor": {
+      "rate_limited": {
+        "name": "Límite alcanzado"
+      }
+    }
+  }
+}
