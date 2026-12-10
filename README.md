@@ -1,4 +1,4 @@
-# OpenCode Go for Home Assistant
+# OpenCode Go Usage Metrics for Home Assistant
 
 > **DISCLAIMER: This is 100% vibecoded, don't use if you're not ok with that.** It was written by an LLM agent against a live API, tested against Home Assistant's own test harness, and pushed without a human reading every line. The endpoint it talks to is undocumented-by-contract in the sense that it can change under us. Treat it as a convenience, not as infrastructure.
 
@@ -11,6 +11,8 @@ A small custom integration that surfaces your [OpenCode Go](https://opencode.ai/
 - **Reset timestamps** — three diagnostic sensors with the exact moment each window resets, for automations
 
 Everything is a percentage, because that is all the API reports. There is no token count and no dollar figure to be had.
+
+**Naming:** the integration and its Marketplace listing are *OpenCode Go Usage Metrics*, while the device stays plain *OpenCode Go* — entity IDs are derived from the device name, so this keeps them at `sensor.opencode_go_5_hour_usage` instead of dragging the long name into every dashboard and automation.
 
 ## Sensors
 

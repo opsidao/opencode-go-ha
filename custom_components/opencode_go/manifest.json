@@ -1,6 +1,6 @@
 {
   "domain": "opencode_go",
-  "name": "OpenCode Go",
+  "name": "OpenCode Go Usage Metrics",
   "categories": [
     "ai_voice.ai_models"
   ],
@@ -13,5 +13,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/opsidao/opencode-go-ha/issues",
   "requirements": [],
-  "version": "0.1.0"
+  "version": "0.1.1"
 }

@@ -6,7 +6,13 @@ from datetime import timedelta
 from typing import Final
 
 DOMAIN: Final = "opencode_go"
-NAME: Final = "OpenCode Go"
+
+# Name shown in the Marketplace / integrations page (manifest.json and hacs.json
+# carry the same string). The DEVICE stays short on purpose: entity_ids derive
+# from it, and "sensor.opencode_go_5_hour_usage" beats
+# "sensor.opencode_go_usage_metrics_5_hour_usage" in every dashboard.
+NAME: Final = "OpenCode Go Usage Metrics"
+DEVICE_NAME: Final = "OpenCode Go"
 
 CONF_API_KEY: Final = "api_key"
 CONF_SCAN_INTERVAL: Final = "scan_interval"

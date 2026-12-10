@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "OpenCode Go",
+        "title": "OpenCode Go Usage Metrics",
         "description": "Pega una clave de API personal de [{url}]({url}). Las claves de cuenta de servicio también valen, siempre que el espacio de trabajo tenga una suscripción Go o Go Plus activa.",
         "data": {
           "api_key": "Clave de API"
@@ -32,7 +32,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "Opciones de OpenCode Go",
+        "title": "Opciones de OpenCode Go Usage Metrics",
         "data": {
           "scan_interval": "Intervalo de consulta (minutos)"
         },
