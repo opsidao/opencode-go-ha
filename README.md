@@ -1,5 +1,9 @@
 # OpenCode Go Usage Metrics for Home Assistant
 
+<p align="center">
+  <img src="custom_components/opencode_go/brand/icon@2x.png" alt="OpenCode Go Usage Metrics icon" width="128">
+</p>
+
 > **DISCLAIMER: This is 100% vibecoded, don't use if you're not ok with that.** It was written by an LLM agent against a live API, tested against Home Assistant's own test harness, and pushed without a human reading every line. The endpoint it talks to is undocumented-by-contract in the sense that it can change under us. Treat it as a convenience, not as infrastructure.
 
 A small custom integration that surfaces your [OpenCode Go](https://opencode.ai/docs/console/go) usage limits as Home Assistant sensors:
@@ -145,6 +149,14 @@ python -m venv .venv && .venv/bin/pip install -r requirements_test.txt
 .venv/bin/pytest -q          # Home Assistant test harness, no live API needed
 .venv/bin/ruff check .
 ```
+
+The brand images are generated, not hand-drawn:
+
+```bash
+pip install pillow && python scripts/generate_brand.py
+```
+
+It writes `custom_components/opencode_go/brand/icon.png` (256×256) and `icon@2x.png` (512×512) — square, transparent, trimmed — which Home Assistant ≥ 2026.3 serves from the integration directory itself.
 
 CI runs `hassfest`, the HACS action, and the test suite on every push.
 
