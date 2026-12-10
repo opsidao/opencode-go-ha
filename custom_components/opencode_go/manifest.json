@@ -1,7 +1,12 @@
 {
   "domain": "opencode_go",
   "name": "OpenCode Go",
-  "codeowners": ["@opsidao"],
+  "codeowners": [
+    "@opsidao"
+  ],
+  "categories": [
+    "ai_voice.ai_models"
+  ],
   "config_flow": true,
   "documentation": "https://github.com/opsidao/opencode-go-ha",
   "integration_type": "service",
